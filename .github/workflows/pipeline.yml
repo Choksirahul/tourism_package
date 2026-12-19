@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -44,6 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -60,15 +62,9 @@ jobs:
       - name: Prepare data
         run: python tourism_project/model_building/prep.py
 
-      - name: Separate features and labels
-        shell: python
+      - name: Verify train/test splits
         run: |
-          import pandas as pd
-          for split in ["train", "test"]:
-              data = pd.read_csv(f"splits/{split}.csv")
-              labels = data.pop("ProdTaken")
-              data.to_csv(f"X{split}.csv", index=False)
-              labels.to_csv(f"y{split}.csv", index=False)
+          ls -lh Xtrain.csv Xtest.csv ytrain.csv ytest.csv
 
       - name: Upload train/test splits
         uses: actions/upload-artifact@v4
@@ -86,11 +82,9 @@ jobs:
     name: Model Training
     needs: data-preparation
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
