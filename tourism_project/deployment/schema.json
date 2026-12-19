@@ -1,0 +1,67 @@
+{
+    "Age": {
+        "min": 18,
+        "max": 61,
+        "default": 36
+    },
+    "CityTier": [
+        1,
+        2,
+        3
+    ],
+    "Occupation": [
+        "Free Lancer",
+        "Large Business",
+        "Salaried",
+        "Small Business"
+    ],
+    "Gender": [
+        "Female",
+        "Male"
+    ],
+    "NumberOfPersonVisiting": {
+        "min": 1,
+        "max": 5,
+        "default": 3
+    },
+    "PreferredPropertyStar": {
+        "min": 3,
+        "max": 5,
+        "default": 3
+    },
+    "MaritalStatus": [
+        "Divorced",
+        "Married",
+        "Single"
+    ],
+    "NumberOfTrips": {
+        "min": 1,
+        "max": 21,
+        "default": 3
+    },
+    "Passport": [
+        0,
+        1
+    ],
+    "OwnCar": [
+        0,
+        1
+    ],
+    "NumberOfChildrenVisiting": {
+        "min": 0,
+        "max": 3,
+        "default": 1
+    },
+    "Designation": [
+        "AVP",
+        "Executive",
+        "Manager",
+        "Senior Manager",
+        "VP"
+    ],
+    "MonthlyIncome": {
+        "min": 1000,
+        "max": 98678,
+        "default": 22403
+    }
+}
